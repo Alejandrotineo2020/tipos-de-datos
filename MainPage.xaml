@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="tipodedato.MainPage">
+
+
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="13">
+
+        <Label Text="registra un dato"
+               FontSize="22"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"/>
+
+        <Entry x:Name="txtNombre"
+               Placeholder="Ingresa su nombre"/>
+
+        <Entry x:Name="txtDato"
+               Placeholder="Ingresa un dato"/>
+
+        <Button Text="Registrar"
+                Clicked="OnRegistrarDato"/>
+
+
+        <Grid ColumnDefinitions="2*,2*,2*,3*,2*"
+              Padding="5">
+
+          
+                   FontAttributes="Bold"/>
+            <Label Text="Dato"
+                   Grid.Column="1"
+                   FontAttributes="Bold"/>
+            <Label Text="Tipo"
+                    Grid.Column="2"
+                    FontAttributes="Bold"/>
+            <Label Text="Descripcion"
+                    Grid.Column="3"
+                    FontAttributes="Bold"/>
+            <Label Text="FechaHora"
+                    Grid.Column="4"
+                    FontAttributes="Bold"/> 
+
+        </Grid>
+
+        <CollectionView
+            ItemsSource="{Binding
+            registro}"> <!--el fkn error era que la R de registro estaba en mayuscula pero con la AI eso lo soluciono hahahahaha-->
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid
+                        ColumnDefinitions="2*,2*,2*,3*,2*"
+                        Padding="5">
+                        <Label Text="{Binding Nombre}"/>
+                        <Label Text="{Binding Valor}" Grid.Column="1"/>
+                        <Label Text="{Binding TipoDato}" Grid.Column="2"/>
+                        <Label Text="{Binding Descripcion}" Grid.Column="3" FontSize="13"/>
+                        <Label Text="{Binding FechaHora}" Grid.Column="4" FontSize="11"/>
+                        
+
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            
+        </CollectionView>
+        
+
+    </VerticalStackLayout>
+
+    
+    
+</ContentPage>
